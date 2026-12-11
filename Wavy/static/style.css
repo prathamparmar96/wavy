@@ -1,0 +1,720 @@
+/* =========================================
+   WAVY — PREMIUM 3D LOGIN & REGISTRATION
+========================================= */
+
+/* ROOT VARIABLES */
+
+:root {
+    --bg: #151923;
+    --card: #202635;
+    --input-bg: #151923;
+    --border: #363B4A;
+
+    --green: #A5FF5F;
+    --green-hover: #B7FF82;
+    --green-shadow: #5B9630;
+    --green-deep: #426F25;
+
+    --purple: #7C5CFC;
+    --red: #FF7B82;
+    --yellow: #FFC857;
+
+    --text: #FFFFFF;
+    --muted: #A0A8B8;
+
+    --dark-shadow: #10141D;
+    --card-shadow: rgba(0, 0, 0, 0.28);
+}
+
+/* GLOBAL RESET */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    min-width: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    margin: 0;
+    padding: 28px 16px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    overflow-x: hidden;
+
+    background: var(--bg);
+    color: var(--text);
+
+    font-family: Arial, sans-serif;
+}
+
+/* LOGO */
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+    margin: 4px 0 22px;
+}
+
+.logo-icon {
+    display: block;
+
+    width: 44px;
+    height: 44px;
+
+    flex-shrink: 0;
+}
+
+.logo span {
+    color: var(--green);
+
+    font-size: 27px;
+    font-weight: bold;
+}
+
+/* PAGE CONTENT */
+
+.page-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+h1 {
+    width: 100%;
+
+    margin: 0 0 10px;
+
+    text-align: center;
+
+    font-size: 30px;
+    line-height: 1.25;
+}
+
+.subtitle {
+    width: 100%;
+
+    margin: 0 0 22px;
+
+    color: var(--muted);
+
+    text-align: center;
+
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* FORM CARD — LAYERED 3D DESIGN */
+
+.register-form {
+    display: flex;
+    flex-direction: column;
+
+    width: min(440px, calc(100vw - 32px));
+    max-width: 100%;
+    min-width: 0;
+
+    margin: 0 auto;
+    padding: 24px 26px;
+
+    background: var(--card);
+
+    border: 1px solid rgba(255, 255, 255, 0.035);
+    border-radius: 20px;
+
+    box-shadow:
+        0 8px 0 #171D29,
+        0 14px 28px var(--card-shadow);
+}
+
+/* FORM GROUPS */
+
+.form-group {
+    width: 100%;
+    min-width: 0;
+
+    margin: 0 0 18px;
+}
+
+.register-form label {
+    display: block;
+
+    margin: 0 0 8px;
+
+    color: var(--text);
+
+    font-size: 15px;
+    font-weight: 500;
+}
+
+/* INPUT FIELDS — INSET DESIGN */
+
+.register-form input {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    height: 50px;
+
+    padding: 0 15px;
+
+    background: var(--input-bg);
+    color: var(--text);
+
+    border: 2px solid var(--border);
+    border-radius: 11px;
+
+    box-shadow:
+        inset 0 3px 6px rgba(0, 0, 0, 0.20),
+        0 2px 0 rgba(255, 255, 255, 0.015);
+
+    font-family: inherit;
+    font-size: 16px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.register-form input::placeholder {
+    color: #7E8799;
+}
+
+.register-form input:hover {
+    border-color: #515B70;
+}
+
+.register-form input:focus {
+    outline: none;
+
+    border-color: var(--green);
+
+    box-shadow:
+        inset 0 2px 5px rgba(0, 0, 0, 0.15),
+        0 0 0 3px rgba(165, 255, 95, 0.12);
+}
+
+.register-form input[aria-invalid="true"] {
+    border-color: var(--red);
+
+    box-shadow:
+        inset 0 2px 5px rgba(0, 0, 0, 0.15),
+        0 0 0 3px rgba(255, 123, 130, 0.10);
+}
+
+.register-form input[aria-invalid="false"] {
+    border-color: var(--green);
+}
+
+/* PASSWORD FIELD */
+
+.password-field {
+    position: relative;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.password-field input {
+    padding-right: 85px;
+}
+
+/* SHOW / HIDE PASSWORD */
+
+.password-toggle {
+    position: absolute;
+
+    top: 50%;
+    right: 8px;
+
+    transform: translateY(-50%);
+
+    z-index: 2;
+
+    width: auto;
+    min-height: 0;
+
+    margin: 0;
+    padding: 8px 10px;
+
+    background: transparent;
+    color: var(--green);
+
+    border: none;
+    border-radius: 8px;
+
+    box-shadow: none;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.password-toggle[aria-pressed="true"] {
+    color: var(--red);
+}
+
+.password-toggle:hover {
+    background: rgba(165, 255, 95, 0.08);
+}
+
+.password-toggle[aria-pressed="true"]:hover {
+    background: rgba(255, 123, 130, 0.08);
+}
+
+.password-toggle:active {
+    transform: translateY(-50%);
+    box-shadow: none;
+}
+
+.password-toggle:focus-visible,
+.forgot-link:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 3px;
+}
+
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+    display: none;
+}
+
+/* PASSWORD STRENGTH METER */
+
+.password-strength {
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+    margin: 12px 0 5px;
+}
+
+.strength-track {
+    width: 100%;
+    height: 8px;
+
+    overflow: hidden;
+
+    background: #111620;
+
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 20px;
+
+    box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+.strength-fill {
+    display: block;
+
+    width: 0;
+    height: 100%;
+
+    background: var(--red);
+
+    border-radius: inherit;
+
+    transition:
+        width 0.25s ease,
+        background-color 0.25s ease;
+}
+
+.strength-fill.weak {
+    background: var(--red);
+}
+
+.strength-fill.fair {
+    background: var(--yellow);
+}
+
+.strength-fill.strong {
+    background: var(--green);
+}
+
+.strength-label {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* CHECKLIST — USERNAME & PASSWORD */
+
+.password-checklist,
+.username-checklist {
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+
+    width: 100%;
+
+    margin: 12px 0 8px;
+    padding: 0;
+
+    list-style: none;
+}
+
+.password-rule,
+.username-rule {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    padding: 6px 9px;
+
+    color: var(--red);
+
+    background: rgba(255, 123, 130, 0.045);
+
+    border: 1px solid rgba(255, 123, 130, 0.07);
+    border-radius: 9px;
+
+    font-size: 13px;
+    line-height: 1.5;
+
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+/* CHECK / CROSS ICONS */
+
+.rule-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 26px;
+    min-width: 26px;
+    height: 26px;
+}
+
+.rule-status img {
+    display: block;
+
+    width: 22px;
+    height: 22px;
+
+    object-fit: contain;
+
+    flex-shrink: 0;
+}
+
+/* VALID CHECKLIST ITEM */
+
+.password-rule.valid,
+.username-rule.valid {
+    color: var(--green);
+
+    background: rgba(165, 255, 95, 0.045);
+
+    border-color: rgba(165, 255, 95, 0.10);
+}
+
+/* ERROR MESSAGES */
+
+.error-message {
+    margin: 6px 0 0;
+    padding-left: 2px;
+
+    color: var(--red);
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* FORGOT PASSWORD */
+
+.forgot-row {
+    display: flex;
+    justify-content: flex-end;
+
+    margin-top: 11px;
+}
+
+.forgot-link {
+    padding: 4px 0;
+
+    background: transparent;
+    color: var(--green);
+
+    border: none;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: color 0.2s ease;
+}
+
+.forgot-link:hover {
+    color: var(--green-hover);
+    text-decoration: underline;
+}
+
+/* SUBMIT BUTTON — 3D RAISED DESIGN */
+
+.submit-button {
+    display: block;
+
+    width: 100%;
+    min-height: 51px;
+
+    margin: 12px 0 5px;
+    padding: 13px 16px;
+
+    background: var(--green);
+    color: var(--bg);
+
+    border: none;
+    border-radius: 12px;
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 0 var(--green-shadow),
+        0 7px 12px rgba(0, 0, 0, 0.16);
+
+    transition:
+        background-color 0.18s ease,
+        transform 0.1s ease,
+        box-shadow 0.1s ease;
+}
+
+.submit-button:hover {
+    background: var(--green-hover);
+
+    box-shadow:
+        0 5px 0 var(--green-shadow),
+        0 9px 16px rgba(0, 0, 0, 0.20);
+}
+
+.submit-button:active {
+    transform: translateY(5px);
+
+    box-shadow:
+        0 0 0 var(--green-shadow);
+}
+
+.submit-button:focus-visible {
+    outline: 3px solid var(--green);
+    outline-offset: 5px;
+}
+
+/* FORM FEEDBACK */
+
+.form-message {
+    margin: 16px 0 0;
+
+    color: var(--green);
+
+    font-size: 14px;
+    line-height: 1.5;
+
+    text-align: center;
+}
+
+.form-message.error {
+    color: var(--red);
+}
+
+/* FOOTER */
+
+.register-footer {
+    width: 100%;
+
+    margin: 25px 0;
+
+    text-align: center;
+
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+a {
+    color: var(--green);
+
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--green-hover);
+    text-decoration: underline;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 3px;
+
+    border-radius: 3px;
+}
+
+/* HIDDEN ELEMENTS */
+
+[hidden] {
+    display: none !important;
+}
+
+/* TABLET RESPONSIVENESS */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 24px 18px;
+    }
+
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 22px 16px;
+    }
+
+    .logo {
+        margin: 4px 0 20px;
+    }
+
+    .logo-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .logo span {
+        font-size: 25px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    .subtitle {
+        max-width: 360px;
+
+        margin-bottom: 20px;
+
+        font-size: 14px;
+    }
+
+    .register-form {
+        width: 100%;
+        max-width: 440px;
+
+        padding: 22px 20px;
+
+        border-radius: 18px;
+
+        box-shadow:
+            0 7px 0 #171D29,
+            0 12px 24px var(--card-shadow);
+    }
+
+    .register-form input {
+        height: 49px;
+        font-size: 16px;
+    }
+
+    .submit-button {
+        min-height: 50px;
+        font-size: 16px;
+    }
+
+    .register-footer {
+        font-size: 14px;
+    }
+
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 360px) {
+
+    body {
+        padding: 18px 12px;
+    }
+
+    .register-form {
+        width: 100%;
+        padding: 19px 16px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .password-rule,
+    .username-rule {
+        gap: 7px;
+        padding: 5px 7px;
+        font-size: 12px;
+    }
+
+    .rule-status {
+        flex-basis: 24px;
+        min-width: 24px;
+    }
+
+    .rule-status img {
+        width: 20px;
+        height: 20px;
+    }
+
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+}

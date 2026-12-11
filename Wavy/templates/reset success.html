@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Updated | WAVY</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #151923;
+            padding: 20px;
+        }
+
+        .success-card {
+            width: 100%;
+            max-width: 420px;
+            padding: 40px 30px;
+            text-align: center;
+            background: #202635;
+            border-radius: 16px;
+            border: 1px solid #30394b;
+        }
+
+        .success-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 24px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            background: rgba(165, 255, 95, 0.12);
+            color: #A5FF5F;
+            font-size: 36px;
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        p {
+            color: #aab2c2;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        .login-btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background: #A5FF5F;
+            color: #151923;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        .login-btn:hover {
+            background: #B7FF82;
+            box-shadow: 0 0 18px rgba(165, 255, 95, 0.25);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="success-card">
+
+        <div class="success-icon">✓</div>
+
+        <h1>Password Updated!</h1>
+
+        <p>
+            Your password has been changed successfully.
+            You can now log in using your new password.
+        </p>
+
+        <a href="{{ url_for('login') }}" class="login-btn">
+            Go to Login
+        </a>
+
+    </div>
+
+</body>
+</html>

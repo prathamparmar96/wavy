@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#151923">
+    <meta name="description" content="Your Wavy account has been created successfully.">
+
+    <title>Registration Successful | Wavy</title>
+
+    <style>
+        :root {
+            --bg: #151923;
+            --card: #202635;
+            --green: #A5FF5F;
+            --green-shadow: #5B9630;
+            --text: #FFFFFF;
+            --muted: #A0A8B8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg);
+            color: var(--text);
+            font-family: Arial, sans-serif;
+        }
+
+        .success-container {
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 32px;
+            color: var(--green);
+            font-size: 27px;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+        }
+
+        .success-card {
+            padding: 36px 24px;
+            background: var(--card);
+            border: 1px solid #30394A;
+            border-radius: 20px;
+            box-shadow: 0 9px 0 #171D29;
+        }
+
+        .success-icon {
+            width: 76px;
+            height: 76px;
+            margin: 0 auto 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(165, 255, 95, 0.12);
+            color: var(--green);
+            font-size: 43px;
+            font-weight: bold;
+        }
+
+        h1 {
+            margin: 0 0 12px;
+            font-size: 27px;
+        }
+
+        .message {
+            margin: 0 0 28px;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .login-button {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 11px;
+            background: var(--green);
+            box-shadow: 0 5px 0 var(--green-shadow);
+            color: #151923;
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.15s ease;
+        }
+
+        .login-button:hover {
+            background: #B7FF82;
+        }
+
+        .login-button:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 var(--green-shadow);
+        }
+
+        .footer {
+            margin-top: 28px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="success-container">
+
+        <header class="logo">
+            <svg class="logo-icon" viewBox="0 0 48 48" role="img" aria-label="Wavy">
+                <path d="M13 5 H35 Q43 5 43 13 V33 Q43 41 35 41 H13 L5 45 V13 Q5 5 13 5Z"
+                      fill="none" stroke="#A5FF5F" stroke-width="2.8"
+                      stroke-linejoin="round"/>
+                <path d="M13 17 L19 30 L24 19 L29 30 L35 17"
+                      fill="none" stroke="#FFFFFF" stroke-width="3.2"
+                      stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+
+            <span>Wavy</span>
+        </header>
+
+        <section class="success-card">
+
+            <div class="success-icon" aria-label="Success">✓</div>
+
+            <h1>Registration successful!</h1>
+
+            <p class="message">
+                Your Wavy account has been created successfully.
+                You're all set to get started!
+            </p>
+
+            <a href="{{ url_for('login') }}" class="login-button">
+                Go to Login
+            </a>
+
+        </section>
+
+        <p class="footer">
+            Welcome to the Wavy community.
+        </p>
+
+    </main>
+
+</body>
+</html>
